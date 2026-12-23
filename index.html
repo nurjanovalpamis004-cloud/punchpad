@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Панчпад</title>
+<meta name="claude:search" content="Панчпад: игра на телефон для фристайла и рэп-батлов под бит. Микрофон прыгает по четырём падам драм-машины, на последнем паде стоит слово, которым надо закончить строку. Есть соло и батл на двоих с голосованием, слова на русском и английском, три бита и три уровня. Красный фон, чёрные колонки, серая драм-машина. Rhyme game, freestyle rap trainer, rap battle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Handjet:wght@600&family=Rubik:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#d8381f;--red2:#ce3119;--coal:#262321;--ink:#1d1b19;--body:#dcd9d0;--edge:#b4afa2;--key:#f4f1ea;--lcd:#c6d19c;
+--c0:#ffd02e;--c1:#6cc5ff;--c2:#ff9fcc;--c3:#fbf8f1;--rh:62px;--k:1}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{height:100%}
+html{overflow-x:hidden}
+body{background:var(--red) repeating-radial-gradient(circle at 50% 210px,var(--red) 0 52px,var(--red2) 52px 104px);color:#fff;font:500 16px/1.4 Rubik,system-ui,sans-serif;overflow-x:clip;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+h1,h2{font:400 46px/1.05 "Dela Gothic One",Rubik,sans-serif;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit;border:0}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+p{text-wrap:balance}
+@media (min-width:480px){:root{--k:1.25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gHead" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f5ef"/><stop offset="1" stop-color="#a7a298"/></linearGradient>
+    <linearGradient id="gHandle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a544f"/><stop offset="1" stop-color="#1d1b19"/></linearGradient>
+    <radialGradient id="gCone" cx=".42" cy=".38"><stop offset="0" stop-color="#4a443f"/><stop offset="1" stop-color="#1a1817"/></radialGradient>
+    <radialGradient id="gCap" cx=".36" cy=".32"><stop offset="0" stop-color="#7b736b"/><stop offset="1" stop-color="#26221f"/></radialGradient>
+    <clipPath id="cHead"><circle cx="34" cy="26" r="20"/></clipPath>
+    <g id="mic-guy">
+      <g fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="34" cy="26" r="20"/><path d="M22 44h24l-4 36H26z"/><path d="M12 96c0-6 5-8 10-9h9v9zM37 96v-9h9c5 1 10 3 10 9z"/>
+        <path d="M23 55c-9 2-13-4-13-12M45 55c8 3 12 0 14-7" fill="none" stroke-width="10"/>
+      </g>
+      <path d="M29 78v10M39 78v10" stroke="#1d1b19" stroke-width="5"/>
+      <path d="M12 96c0-6 5-8 10-9h9v9zM37 96v-9h9c5 1 10 3 10 9z" fill="#1d1b19"/>
+      <path d="M12 93.5h19v3H12zM37 93.5h19v3H37z" fill="#fff"/>
+      <path d="M23 55c-9 2-13-4-13-12M45 55c8 3 12 0 14-7" fill="none" stroke="#1d1b19" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M22 44h24l-4 36H26z" fill="url(#gHandle)"/><path d="M24 48h5l1 30h-3z" fill="#fff" opacity=".25"/>
+      <circle cx="34" cy="26" r="20" fill="url(#gHead)"/>
+      <path clip-path="url(#cHead)" d="M6 14l40 40M14 6l40 40M22 2l40 40M-2 22l40 40M62 14L22 54M54 6L14 46M46 2L6 42M70 22L30 62" stroke="#6f6b64" stroke-opacity=".45" stroke-width="1.1" fill="none"/>
+      <rect x="18" y="41" width="32" height="8" rx="4" fill="#98938a"/><rect x="20" y="42" width="14" height="2.5" rx="1.2" fill="#fff" opacity=".6"/>
+      <ellipse cx="27" cy="27" rx="5" ry="6.5" fill="#fff"/><ellipse cx="41" cy="27" rx="5" ry="6.5" fill="#fff"/>
+      <circle cx="28.5" cy="28" r="2.8" fill="#1d1b19"/><circle cx="42.5" cy="28" r="2.8" fill="#1d1b19"/>
+      <path d="M28 36c3 4 9 4 12 0" fill="none" stroke="#1d1b19" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <symbol id="mc0" viewBox="-2 -4 72 104">
+    <path d="M13 21a21 20 0 0 1 42 0zM36 18.500c10-1 20 0 28 3 2 1 1 4-1 4H36z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+    <use href="#mic-guy"/>
+    <path d="M13 21a21 20 0 0 1 42 0c-14-4-28-4-42 0z" fill="#ffd02e"/><path d="M36 18.500c10-1 20 0 28 3 2 1 1 4-1 4-8-1-17-2-27-1z" fill="#e0a800"/>
+  </symbol>
+  <symbol id="mc1" viewBox="-2 -4 72 104">
+    <g fill="#fff" stroke="#fff"><path d="M13 27a21 21 0 0 1 42 0" fill="none" stroke-width="11.500"/><rect x="7" y="19" width="10" height="18" rx="5" stroke-width="6"/><rect x="51" y="19" width="10" height="18" rx="5" stroke-width="6"/></g>
+    <use href="#mic-guy"/>
+    <path d="M13 27a21 21 0 0 1 42 0" fill="none" stroke="#6cc5ff" stroke-width="5.500"/>
+    <rect x="7" y="19" width="10" height="18" rx="5" fill="#2f95dd"/><rect x="51" y="19" width="10" height="18" rx="5" fill="#2f95dd"/>
+  </symbol>
+  <symbol id="spk" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="99" fill="#161413"/><circle cx="100" cy="100" r="90" fill="none" stroke="#443e39" stroke-width="2"/>
+    <circle cx="100" cy="100" r="79" fill="#302b28"/><circle cx="100" cy="100" r="68" fill="url(#gCone)"/><circle cx="100" cy="100" r="26" fill="url(#gCap)"/>
+    <path d="M42 66a68 68 0 0 1 54-34" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g fill="#6b635b"><circle cx="100" cy="6" r="3"/><circle cx="100" cy="194" r="3"/><circle cx="6" cy="100" r="3"/><circle cx="194" cy="100" r="3"/></g>
+  </symbol>
+</svg>
+
+<style>
+.app{min-height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.app.play{height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.top{padding:16px 16px 0;position:relative;z-index:2}
+.top p{margin-top:6px}
+.bar{display:flex;gap:8px;padding:10px 12px 0;position:relative;z-index:5}
+.bar button{width:50px;height:60px;border-radius:12px;background:var(--coal);display:grid;place-items:center;flex:none;box-shadow:inset 0 -4px 0 #0007}
+.lcd{flex:1;height:60px;background:var(--lcd);color:#20261a;border:4px solid var(--coal);border-radius:12px;padding:0 10px;display:grid;align-content:center;font:600 22px/1.05 Handjet,ui-monospace,monospace;white-space:nowrap;overflow:hidden;box-shadow:inset 0 3px 0 #0002}
+.lcd span{overflow:hidden;text-overflow:ellipsis}
+.board{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+.stage{position:relative;height:clamp(118px,19vh,172px);flex:none}
+.spk{position:absolute;top:2px;width:clamp(168px,45vw,240px);aspect-ratio:1}
+.spk.l{left:-13%}.spk.r{right:-13%}
+.machine{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--body);border-radius:22px 22px 0 0;padding:12px 10px 0;box-shadow:inset 0 4px 0 #fff9,inset 5px 0 0 #fff5,inset -5px 0 0 #0001}
+.view{height:94px;flex:none;overflow:hidden;border-radius:10px 10px 0 0}
+.play .view{height:auto;flex:1;min-height:0}
+.row{height:var(--rh);padding-bottom:7px;display:grid;grid-template-columns:1fr 1fr 1fr 2.3fr;gap:7px}
+.row.swap{grid-template-columns:1fr}
+.row i,.row b{border-radius:11px;display:grid;place-items:center;font-style:normal}
+.row i{background:var(--coal);box-shadow:inset 0 -5px 0 #0006,inset 0 2px 0 #fff2}
+.row i.on{background:var(--c3);box-shadow:inset 0 2px 0 #0002;transform:translateY(2px)}
+.row b{background:var(--c);color:var(--ink);box-shadow:inset 0 -5px 0 #0003,inset 0 2px 0 #fff7;font-weight:700;line-height:1}
+.row b span{font-size:calc(var(--s)*var(--k)*1px);white-space:nowrap}
+.row b.on{transform:translateY(3px);box-shadow:inset 0 0 0 4px var(--ink)}
+.row b.no span{opacity:.45}
+.mic{position:absolute;left:0;top:0;width:62px;height:91px;transform-origin:50% 100%;z-index:3;pointer-events:none;will-change:transform}
+.shade{position:absolute;left:0;top:0;width:46px;height:9px;border-radius:50%;background:#0006;z-index:2;pointer-events:none}
+.pop{position:absolute;left:0;right:0;top:0;z-index:4;text-align:center;font:400 30px/1 "Dela Gothic One",Rubik,sans-serif;color:#fff;pointer-events:none;text-shadow:0 3px 0 var(--ink)}
+.pop.a{animation:pop .6s ease-out both}
+@keyframes pop{0%{transform:scale(.6)}25%{transform:scale(1.12)}40%{transform:none}100%{transform:translateY(-6px)}}
+.tip{color:var(--ink);font-size:14px;text-align:center;padding:9px 8px calc(11px + env(safe-area-inset-bottom,0px))}
+</style>
+
+<main class="app" id="app">
+  <header class="top" id="top">
+    <h1>Панчпад</h1>
+    <p>Фристайл и батлы на русском и английском</p>
+  </header>
+  <div class="bar" id="bar" hidden>
+    <button id="quit" type="button" aria-label="Выйти в меню"><svg width="22" height="22" viewBox="0 0 22 22" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg></button>
+    <div class="lcd"><span id="l1"></span><span id="l2"></span></div>
+    <button id="pause" type="button" aria-label="Пауза"><svg width="22" height="22" viewBox="0 0 22 22" fill="#fff"><rect x="4" y="3" width="5" height="16" rx="1.500"/><rect x="13" y="3" width="5" height="16" rx="1.500"/></svg></button>
+  </div>
+
+  <div class="board" id="board">
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg class="spk l"><use href="#spk"/></svg><svg class="spk r"><use href="#spk"/></svg>
+    </div>
+    <div class="machine">
+      <div class="view" id="view"><div id="rows"></div></div>
+      <p class="tip" id="tip" hidden>Закончи строку этим словом и ударь по экрану</p>
+
+      <style>
+      .panel{color:var(--ink);display:flex;flex-direction:column;gap:8px;padding:12px 2px calc(12px + env(safe-area-inset-bottom,0px))}
+      .line{display:grid;grid-template-columns:66px 1fr;gap:8px;align-items:center;font-size:15px}
+      .line.mc{grid-template-columns:1fr 1.150fr}
+      .seg{display:flex;gap:5px}
+      .seg button{flex:1;min-height:44px;border-radius:10px;background:var(--key);box-shadow:inset 0 -3px 0 #c9c4b7;font-size:14px;padding:0 3px;display:flex;align-items:center;justify-content:center;gap:7px}
+      .seg button::before{content:"";width:8px;height:8px;border-radius:50%;background:#c2bcae;flex:none}
+      .seg button[aria-checked=true]{background:var(--coal);color:#fff;box-shadow:inset 0 3px 0 #0008}
+      .seg button[aria-checked=true]::before{background:#ff5a3d}
+      .seg.big button{font-size:16px;font-weight:700;min-height:48px}
+      @media (max-width:419px){.line .seg button::before{display:none}}
+      .panel input{width:100%;height:44px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px var(--edge);padding:0 12px;font-size:16px}
+      .panel :focus-visible{outline-color:var(--ink)}
+      .hint{font-size:13px;margin:-3px 0 0 74px}
+      .go{width:100%;min-height:58px;border-radius:14px;background:var(--red);color:#fff;font:400 21px/1 "Dela Gothic One",Rubik,sans-serif;box-shadow:inset 0 -5px 0 #0004}
+      .panel .go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin-top:4px;flex:none;box-shadow:inset 0 -5px 0 #0004,0 0 0 8px var(--body),0 14px 0 8px var(--body)}
+      .go:active{transform:translateY(2px)}
+      </style>
+      <form class="panel" id="panel" autocomplete="off">
+        <div class="seg big" data-k="mode" role="radiogroup" aria-label="Режим"></div>
+        <div class="line" data-only="solo"><span>Слова</span><div class="seg" data-k="lang" role="radiogroup" aria-label="Язык слов"></div></div>
+        <div class="line mc" data-only="battle"><input id="n0" maxlength="14" aria-label="Имя первого MC"><div class="seg" data-k="l0" role="radiogroup" aria-label="Язык первого MC"></div></div>
+        <div class="line mc" data-only="battle"><input id="n1" maxlength="14" aria-label="Имя второго MC"><div class="seg" data-k="l1" role="radiogroup" aria-label="Язык второго MC"></div></div>
+        <div class="line" data-only="battle"><span>Раунды</span><div class="seg" data-k="rounds" role="radiogroup" aria-label="Число раундов"></div></div>
+        <div class="line"><span>Бит</span><div class="seg" data-k="beat" role="radiogroup" aria-label="Бит"></div></div>
+        <div class="line"><span>Темп</span><div class="seg" data-k="tempo" role="radiogroup" aria-label="Темп"></div></div>
+        <div class="line"><span>Рифмы</span><div class="seg" data-k="level" role="radiogroup" aria-label="Сложность рифм"></div></div>
+        <p class="hint" id="lvl"></p>
+        <p class="hint" id="ios" hidden>Нет звука? Выключи беззвучный режим на iPhone.</p>
+        <button class="go" id="go" type="submit"></button>
+        <claude-share style="align-self:center;--claude-color:#1d1b19;--claude-background:#f4f1ea;--claude-radius:10px;--claude-height:44px"></claude-share>
+      </form>
+    </div>
+    <div class="shade" id="shade"></div>
+    <svg class="mic" id="mic" aria-hidden="true"><use href="#mc0"/></svg>
+    <div class="pop" id="pop" aria-hidden="true"></div>
+  </div>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:9;overflow:auto;background:var(--red) repeating-radial-gradient(circle at 50% 210px,var(--red) 0 52px,var(--red2) 52px 104px)}
+.in{text-align:center;min-height:100%;max-width:560px;margin:auto;padding:calc(22px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.sheet h2{font-size:clamp(30px,9.500vw,44px)}
+.guy{width:102px;height:150px;flex:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.duo div{display:grid;justify-items:center;gap:8px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
+.duo small{font-weight:500;font-size:15px;background:var(--ink);border-radius:8px;padding:3px 10px}
+.words{list-style:none;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.words li{background:var(--c);color:var(--ink);border-radius:8px;padding:5px 10px;font-weight:700;font-size:15px}
+.halves{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:300px}
+.halves button{background:var(--c);color:var(--ink);border-radius:20px;box-shadow:inset 0 -7px 0 #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px 18px;font-size:16px}
+.halves button:active{transform:translateY(3px)}
+.halves b{font-size:19px;overflow-wrap:anywhere;line-height:1.15}
+.halves strong{font:400 60px/1 "Dela Gothic One",Rubik,sans-serif}
+.rounds{list-style:none;width:100%;display:grid;gap:8px;font-weight:700}
+.rounds li{display:grid;grid-template-columns:76px 1fr 52px;gap:10px;align-items:center;text-align:start}
+.rounds div{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--ink)}
+.acts{display:grid;gap:10px}
+.acts .go{background:var(--ink)}
+.acts .go:disabled{opacity:.45;cursor:default}
+.acts .plain{min-height:48px;border-radius:12px;background:#0003;font-weight:700}
+</style>
+<section class="sheet" id="sheet" hidden></section>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const app = $('#app'), board = $('#board'), stage = $('#stage'), view = $('#view'), rowsEl = $('#rows');
+const mic = $('#mic'), shade = $('#shade'), popEl = $('#pop'), sheet = $('#sheet'), goBtn = $('#go');
+const speakers = [...document.querySelectorAll('.spk')];
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const hz = n => 440 * 2 ** ((n - 69) / 12);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Рифмы: одна строка = одна семья. Чтобы добавить свои, допишите строку. ---------- */
+const WORDS = {
+  ru: [
+    'дом,гром,альбом,диплом,подъём,приём,перелом,напролом',
+    'двор,спор,мотор,приговор,разговор,напор,светофор,хардкор',
+    'район,миллион,телефон,микрофон,чемпион,стадион,закон,патрон',
+    'давай,трамвай,край,чай,урожай,самурай,отвечай,начинай',
+    'вопрос,мороз,всерьёз,гипноз,прогноз,занос,до слёз,перенос',
+    'награда,эстрада,преграда,баллада,прохлада,засада,бравада,не надо',
+    'работа,суббота,забота,охота,ворота,пехота,нота,кто-то',
+    'страница,столица,граница,птица,больница,темница,приснится,разозлиться',
+    'день,тень,лень,ступень,мишень,мигрень,олень,ремень',
+    'звук,друг,круг,стук,вдруг,вокруг,ноутбук,паук',
+    'свет,ответ,билет,секрет,куплет,привет,поэт,запрет',
+    'урок,срок,поток,игрок,звонок,бросок,порог,восток',
+    'глаз,класс,час,сейчас,приказ,рассказ,отказ,бас',
+    'машина,вершина,картина,причина,лавина,витрина,пружина,резина',
+    'дело,тело,смело,умело,надоело,летело,успело,у предела',
+    'подруга,вьюга,округа,кольчуга,заслуга,с юга,без друга,от испуга',
+    'слава,забава,держава,отрава,лава,справа,застава,октава',
+    'победить,удивить,говорить,простить,творить,нить,рубить,повторить',
+    'удар,пожар,товар,кошмар,радар,тротуар,бульвар,репертуар',
+    'палка,свалка,жалко,качалка,рыбалка,скакалка,смекалка,закалка',
+    'момент,аргумент,оппонент,клиент,контент,процент,студент,конкурент',
+    'ситуация,вибрация,овация,репутация,мотивация,операция,акация,импровизация',
+    'путь,суть,ртуть,чуть-чуть,рискнуть,уснуть,обмануть,рвануть',
+    'гол,пол,стол,футбол,рок-н-ролл,протокол,укол,нашёл',
+    'игрушка,подушка,пушка,макушка,лягушка,ловушка,верхушка,старушка',
+    'ночь,прочь,помочь,дочь,точь-в-точь,превозмочь,невмочь'
+  ],
+  en: [
+    'deep,keep,sleep,leap,steep,beep,sheep,creep',
+    'night,light,fight,right,flight,bright,height,tonight',
+    'game,name,fame,flame,same,blame,frame,came',
+    'flow,show,go,pro,slow,know,throw,below',
+    'day,play,way,stay,say,today,delay,okay',
+    'track,back,attack,black,snack,pack,stack,laid-back',
+    'shine,line,mine,nine,fine,design,online,divine',
+    'beat,street,heat,feet,seat,repeat,defeat,complete',
+    'ball,wall,call,fall,tall,small,hall,overall',
+    'top,stop,drop,hop,pop,shop,nonstop,rooftop',
+    'clever,never,ever,forever,whatever,however,endeavor',
+    'gold,cold,bold,told,hold,old,sold,controlled',
+    'rain,brain,pain,train,chain,explain,insane,champagne',
+    'station,nation,motivation,reputation,celebration,situation,creation,foundation',
+    'sound,ground,around,found,round,crowned,profound,underground',
+    'fire,higher,wire,desire,inspire,entire,tire,liar',
+    'ice,dice,price,nice,twice,advice,slice,spice',
+    'room,boom,zoom,bloom,doom,gloom,broom,perfume',
+    'king,ring,swing,sing,bring,string,wing,thing',
+    'block,clock,rock,shock,knock,lock,unlock,sock',
+    'money,honey,funny,sunny,bunny,runny',
+    'face,place,space,race,base,case,pace,embrace',
+    'more,score,floor,door,roar,before,explore,store',
+    'crown,town,down,clown,brown,frown,uptown,breakdown',
+    'mic,like,strike,bike,hike,spike,alike',
+    'rhyme,time,prime,climb,crime,dime,lime,sublime'
+  ]
+};
+
+/* ---------- Настройки ---------- */
+const TWO = [['ru', 'Русский'], ['en', 'English']];
+const SEG = {
+  mode: [['solo', 'Фристайл'], ['battle', 'Батл']],
+  lang: [...TWO, ['mix', 'Микс']], l0: TWO, l1: TWO,
+  rounds: [[1, '1'], [2, '2'], [3, '3']],
+  beat: [[0, 'Бум-бэп'], [1, 'Трэп'], [2, 'Дрилл']],
+  tempo: [[0, 'Медленно'], [1, 'Средне'], [2, 'Быстро']],
+  level: [[0, 'Легко'], [1, 'Средне'], [2, 'Жёстко']]
+};
+const LEVELS = ['Четыре строки подряд на одну рифму', 'Рифмы идут парами', 'Рифмы через строку, слово открывается прямо перед ней'];
+const BPM = [[76, 88, 100], [62, 70, 78], [64, 71, 79]];
+const PAL = [['c0', 'c3'], ['c1', 'c2']];          // цвета первого и второго MC
+const KEY = 'punchpad';
+const S = { mode: 'solo', lang: 'ru', beat: 0, tempo: 1, level: 0, rounds: 2, names: ['MC 1', 'MC 2'], langs: ['ru', 'en'], best: {} };
+let B = null;                                      // идущий батл
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const pick = k => k === 'l0' ? S.langs[0] : k === 'l1' ? S.langs[1] : S[k];
+const put = (k, v) => { if (k === 'l0') S.langs[0] = v; else if (k === 'l1') S.langs[1] = v; else S[k] = v; };
+
+function makePanel() {
+  document.querySelectorAll('.seg').forEach(el => {
+    const k = el.dataset.k;
+    el.innerHTML = SEG[k].map(([, t], i) => `<button type="button" role="radio" id="${k}-${i}">${t}</button>`).join('');
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      put(k, SEG[k][[...el.children].indexOf(b)][0]); save(); paint();
+      if (k !== 'beat' && k !== 'tempo' && k !== 'rounds') demo();
+    });
+  });
+  [0, 1].forEach(i => {
+    const f = $('#n' + i); f.value = S.names[i];
+    f.addEventListener('input', () => { S.names[i] = f.value.trim() || 'MC ' + (i + 1); save(); });
+  });
+  $('#ios').hidden = !/iPhone|iPad/.test(navigator.userAgent);
+}
+function paint() {
+  document.querySelectorAll('.seg').forEach(el => [...el.children].forEach((b, i) => b.setAttribute('aria-checked', SEG[el.dataset.k][i][0] === pick(el.dataset.k))));
+  document.querySelectorAll('[data-only]').forEach(el => el.hidden = el.dataset.only !== S.mode);
+  $('#lvl').textContent = LEVELS[S.level];
+  goBtn.textContent = S.mode === 'solo' ? 'Читать' : 'К батлу';
+}
+
+/* ---------- Строки со словами ---------- */
+const deck = { ru: [], en: [] };
+function family(lang) {
+  if (!deck[lang].length) deck[lang] = shuffle(WORDS[lang].map((_, i) => i));
+  return shuffle(WORDS[lang][deck[lang].pop()].split(','));
+}
+function bars(n, langAt, pal, mc) {
+  const out = []; let k = 0;
+  const next = () => { const f = { w: family(langAt(k)), c: pal[k % pal.length] }; k++; return f; };
+  for (let q = 0; q < n; q += 4) {
+    const a = next(), b = S.level ? next() : a;
+    for (let i = 0; i < 4; i++) {
+      const f = S.level === 1 ? (i < 2 ? a : b) : S.level === 2 ? (i % 2 ? b : a) : a;
+      out.push({ w: f.w.pop(), c: f.c, mc, i: q + i + 1, of: n });
+    }
+  }
+  return out;
+}
+const soloBars = n => bars(n, k => S.lang === 'mix' ? (k % 2 ? 'en' : 'ru') : S.lang, ['c0', 'c1', 'c2', 'c3'], 0);
+
+/* ---------- Поле: сетка едет вверх, микрофон прыгает по долям ---------- */
+let rows = [], rowH = 62, cx = [0, 0, 0, 0], base = 0, stageH = 120, curBeat = NaN, curPad = null, actor = 0;
+function build(list, hide) {
+  rows = list; curBeat = NaN; curPad = null;
+  rowsEl.innerHTML = list.map(r => r.swap
+    ? `<div class="row swap"><b style="--c:var(--${r.c})"><span style="--s:18">${esc(r.w)}</span></b></div>`
+    : `<div class="row"><i></i><i></i><i></i><b style="--c:var(--${r.c})"><span style="--s:${r.w.length < 9 ? 22 : r.w.length < 11 ? 19 : 16}">${hide ? '?' : esc(r.w)}</span></b></div>`).join('');
+  measure();
+}
+function measure() {
+  rowH = app.classList.contains('play') ? clamp(view.clientHeight / 5.15, 54, 92) : 62;
+  document.documentElement.style.setProperty('--rh', rowH + 'px');
+  const o = board.getBoundingClientRect(), r = rowsEl.querySelector('.row:not(.swap)');
+  if (!r) return;
+  cx = [...r.children].map(e => { const b = e.getBoundingClientRect(); return b.left - o.left + b.width / 2; });
+  base = view.getBoundingClientRect().top - o.top + 12;
+  stageH = stage.clientHeight;
+}
+function setActor(i) { actor = i; mic.firstElementChild.setAttribute('href', '#mc' + i); }
+
+function draw(p) {                                 // p: доли от начала первой строки
+  const n = rows.length, beat = Math.floor(p), f = p - beat;
+  const row = clamp(Math.floor(p / 4), 0, n - 1), k = p < 0 ? 0 : beat % 4;
+  const hold = p < 0 || beat >= n * 4 - 1, nx = hold && p < 0 && beat > -2 ? 0 : hold ? k : (k + 1) % 4;
+  const back = k === 3 && !hold;
+  let off = row;
+  if (back) { const e = clamp((f - .3) / .7, 0, 1); off += e * e * (3 - 2 * e); }
+  rowsEl.style.transform = `translate3d(0,${(-off * rowH).toFixed(2)}px,0)`;
+  const H = stageH * (back ? .6 : .48) * (calm ? .3 : 1), h = 4 * f * (1 - f) * H;
+  const x = cx[k] + (cx[nx] - cx[k]) * f;
+  const sq = f < .16 ? 1 - .17 * (1 - f / .16) : 1 + .05 * Math.sin(Math.PI * f);
+  const tilt = calm ? 0 : (nx - k) * 3 * Math.sin(Math.PI * f);
+  mic.style.transform = `translate3d(${x.toFixed(1)}px,${(base - h).toFixed(1)}px,0) translate(-50%,-100%) rotate(${tilt.toFixed(1)}deg) scale(${(2 - sq).toFixed(3)},${sq.toFixed(3)})`;
+  shade.style.transform = `translate3d(${x.toFixed(1)}px,${base - 5}px,0) translate(-50%,0) scale(${(1 - .5 * h / H).toFixed(2)})`;
+  const kick = calm ? 0 : Math.exp(-5 * f) * (k % 2 ? .02 : .05);
+  speakers.forEach(e => e.style.transform = `scale(${(1 + kick).toFixed(3)})`);
+  if (beat !== curBeat) { curBeat = beat; onBeat(beat, row, k); }
+}
+function onBeat(beat, row, k) {
+  const r = rows[row];
+  if (curPad) curPad.classList.remove('on');
+  curPad = null;
+  if (beat >= 0 && beat < rows.length * 4) {
+    const el = rowsEl.children[row];
+    curPad = r.swap ? el.firstElementChild : el.children[k];
+    curPad.classList.add('on');
+  }
+  const who = r.swap && k < 2 ? 1 - r.mc : r.mc;
+  if (who !== actor) setActor(who);
+  if (!G) return;
+  G.lat = clamp(ctx.outputLatency || ctx.baseLatency || 0, 0, .3);
+  if (beat < 0) pop(['Раз', 'Два', 'Три', 'Четыре'][beat + 4] || '');
+  if (G.hide) [beat < 0 ? 0 : row, beat < 0 ? 0 : row + 1].forEach(i => { if (rows[i] && !rows[i].swap) rowsEl.children[i].querySelector('span').textContent = rows[i].w; });
+  if (k === 3 && !r.swap) buzz('light');
+  const st = G.stat[r.mc];
+  $('#l1').textContent = B ? `Раунд ${B.r}. ${S.names[who]}` : `Фристайл. Очки ${st.pts}`;
+  $('#l2').textContent = r.swap ? 'Смена микрофона' : `Строка ${r.i} из ${r.of}. В бит ${st.hit}`;
+}
+let popT = 0;
+function pop(t) {
+  popEl.textContent = t; popEl.classList.remove('a'); void popEl.offsetWidth; popEl.classList.add('a');
+  clearTimeout(popT); popT = setTimeout(() => popEl.textContent = '', 620);
+}
+let demo0 = 0;
+function demo() {
+  build(S.mode === 'solo' ? soloBars(8) : [...bars(4, () => S.langs[0], PAL[0], 0), ...bars(4, () => S.langs[1], PAL[1], 1)], false);
+  demo0 = performance.now(); setActor(0); if (calm) draw(1);
+}
+
+/* ---------- Звук: все барабаны и ноты синтезируются, файлов нет ---------- */
+let ctx = null;
+function kit(c, dst) {
+  const nb = c.createBuffer(1, c.sampleRate, c.sampleRate), d = nb.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const sat = c.createWaveShaper(), cv = new Float32Array(257);
+  for (let i = 0; i < 257; i++) cv[i] = Math.tanh((i / 128 - 1) * 2.6);
+  sat.curve = cv; sat.connect(dst);
+  const env = (t, v, len, to = dst, a = 0) => {
+    const g = c.createGain();
+    g.gain.setValueAtTime(a ? .0006 : v, t); if (a) g.gain.linearRampToValueAtTime(v, t + a);
+    g.gain.exponentialRampToValueAtTime(.0006, t + len); g.connect(to); return g;
+  };
+  const tone = (type, f, t, len, g) => { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(g); o.start(t); o.stop(t + len + .03); return o; };
+  const hiss = (t, len, type, f, v, q = .8) => {
+    const s = c.createBufferSource(), b = c.createBiquadFilter();
+    s.buffer = nb; s.loop = true; b.type = type; b.frequency.value = f; b.Q.value = q;
+    s.connect(b); b.connect(env(t, v, len)); s.start(t, Math.random() * .6); s.stop(t + len + .03);
+  };
+  return {
+    kick(t, v = 1) { tone('sine', 150, t, .3, env(t, v, .3)).frequency.exponentialRampToValueAtTime(48, t + .1); hiss(t, .018, 'highpass', 2500, v * .3); },
+    snare(t, v = .6) { hiss(t, .2, 'bandpass', 1900, v * 1.3); hiss(t, .12, 'highpass', 5200, v * .6); tone('triangle', 196, t, .1, env(t, v * .7, .1)); },
+    clap(t, v = .6) { hiss(t, .016, 'bandpass', 1500, v, 1.2); hiss(t + .013, .016, 'bandpass', 1500, v, 1.2); hiss(t + .027, .2, 'bandpass', 1500, v * 1.3, 1.2); },
+    hat(t, v = .16, l = .045) { hiss(t, l, 'highpass', 8200, v); },
+    crash(t, v = .3) { hiss(t, 1.3, 'highpass', 5000, v); },
+    stick(t, f) { tone('square', f, t, .045, env(t, .16, .045)); hiss(t, .02, 'highpass', 4000, .2); },
+    bass(t, f, l, v = .5) { tone('triangle', f, t, l, env(t, v, l, dst, .006)); tone('sine', f * 2, t, l, env(t, v * .3, l * .7, dst, .006)); },
+    sub(t, f, l, v = .6, to = 0) {
+      const p = tone('sine', f * 1.5, t, l, env(t, v, l, sat, .004)).frequency;
+      p.exponentialRampToValueAtTime(f, t + .045);
+      if (to) { p.setValueAtTime(f, t + l * .35); p.exponentialRampToValueAtTime(to, t + l * .6); }
+    },
+    keys(t, ns, l, v = .07) { for (const n of ns) { tone('sine', hz(n), t, l, env(t, v, l, dst, .01)); tone('triangle', hz(n), t, l, env(t, v * .5, l * .5, dst, .01)); tone('sine', hz(n) * 3, t, l, env(t, v * .12, l * .25, dst, .004)); } },
+    bell(t, n, l = .8, v = .09) { tone('sine', hz(n), t, l, env(t, v, l, dst, .003)); tone('sine', hz(n) * 2.76, t, l * .5, env(t, v * .35, l * .4, dst, .002)); }
+  };
+}
+const BEATS = [
+  (k, o, s) => {                                   // бум-бэп: свинг, электропиано, ля минор
+    const at = i => o + i * s + (i % 2 ? s * .24 : 0);
+    const K = [[0, 7, 10], [0, 3, 10], [0, 7, 10], [0, 6, 10, 15]], R = [45, 41, 38, 40];
+    const C = [[57, 60, 64, 67], [53, 57, 60, 64], [50, 57, 60, 65], [52, 56, 62, 64]];
+    for (let b = 0; b < 4; b++) {
+      const z = b * 16;
+      K[b].forEach((i, n) => { k.kick(at(z + i), n ? .8 : 1); k.bass(at(z + i), hz(R[b] + (n === 1 ? 12 : n === 2 ? 7 : 0)), s * 3, .42); });
+      k.snare(at(z + 4)); k.snare(at(z + 12));
+      for (let i = 0; i < 16; i += 2) k.hat(at(z + i), i % 4 ? .1 : .17);
+      k.hat(at(z + (b % 2 ? 15 : 9)), .07);
+      k.keys(at(z), C[b], s * 7); k.keys(at(z + 10), C[b], s * 3, .05);
+    }
+    [[24, 72], [26, 76], [28, 74], [30, 72], [52, 71], [54, 74], [56, 76], [59, 72], [61, 71]].forEach(([i, n]) => k.bell(at(i), n, .5, .07));
+  },
+  (k, o, s) => {                                   // трэп: 808, хэты с дробью, колокольчики, до минор
+    const at = i => o + i * s, K = [[0, 6, 10], [0, 10, 11], [0, 6, 10], [0, 3, 10, 14]], R = [36, 36, 32, 31];
+    const M = [[72, 79, 75, 79, 74, 79, 75, 72], [72, 79, 75, 79, 74, 79, 75, 67], [72, 80, 75, 80, 74, 80, 75, 72], [71, 79, 74, 79, 77, 79, 74, 71]];
+    for (let b = 0; b < 4; b++) {
+      const z = b * 16;
+      K[b].forEach((i, n) => { k.kick(at(z + i), .9); k.sub(at(z + i), hz(R[b]), s * (n ? 3 : 5), .5); });
+      k.clap(at(z + 4)); k.clap(at(z + 12));
+      for (let i = 0; i < 16; i++) {
+        const roll = i === 7 ? 3 : i === 15 ? 4 : b === 3 && i === 13 ? 3 : 1;
+        for (let j = 0; j < roll; j++) k.hat(at(z + i) + j * s / roll, roll > 1 ? .09 + .02 * j : i % 2 ? .08 : .15);
+      }
+      k.hat(at(z + 10), .1, .22);
+      M[b].forEach((n, i) => k.bell(at(z + i * 2), n, .9, .065));
+    }
+  },
+  (k, o, s) => {                                   // дрилл: ломаный малый, скользящий бас, тёмное пиано, до-диез минор
+    const at = i => o + i * s, K = [[0, 3, 10], [0, 7, 10], [0, 3, 10], [0, 6, 9]], R = [37, 33, 30, 32];
+    const P = [[61, 68, 64], [61, 69, 64], [61, 66, 69], [60, 68, 63]], T = [0, 3, 6, 8, 11, 14];
+    for (let b = 0; b < 4; b++) {
+      const z = b * 16, f = hz(R[b]);
+      K[b].forEach((i, n) => { k.kick(at(z + i), .9); k.sub(at(z + i), f, s * (n === 2 ? 5 : 3), .5, n === 2 ? f * (b % 2 ? 1.5 : 2) : 0); });
+      k.clap(at(z + 4)); k.snare(at(z + 4), .4); k.clap(at(z + 14)); k.snare(at(z + 14), .4);
+      T.forEach((i, j) => { k.hat(at(z + i), .15); k.keys(at(z + i), [P[b][j % 3]], s * 4, .1); });
+      for (let j = 0; j < 3; j++) k.hat(at(z + 12) + j * s * 2 / 3, .07);
+      k.keys(at(z), [R[b] + 12], s * 12, .09);
+    }
+  }
+];
+let track = {};
+async function render(beat, bpm) {                 // готовый луп на 4 строки: играет ровно, даже если телефон тормозит
+  const key = beat + ':' + bpm;
+  if (track.key === key) return track;
+  const s = 15 / bpm, L = 64 * s, rate = 44100, OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const c = new OC(2, Math.ceil(2 * L * rate), rate), cmp = c.createDynamicsCompressor();
+  cmp.threshold.value = -16; cmp.ratio.value = 4; cmp.release.value = .12; cmp.connect(c.destination);
+  const k = kit(c, cmp); BEATS[beat](k, 0, s); BEATS[beat](k, L, s);
+  const buf = await new Promise(ok => { c.oncomplete = e => ok(e.renderedBuffer); const r = c.startRendering(); if (r && r.then) r.then(ok); });
+  let top = .01; const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i += 3) { const v = Math.abs(d[i]); if (v > top) top = v; }
+  return track = { key, buf, L, gain: .8 / top };
+}
+
+/* ---------- Игра ---------- */
+let G = null, run = 0, lock = null;
+function show(play) {
+  app.classList.toggle('play', play);
+  $('#top').hidden = play; $('#panel').hidden = play; $('#bar').hidden = !play; $('#tip').hidden = !play;
+  if (tg && tg.BackButton) tg.BackButton[play || !sheet.hidden ? 'show' : 'hide']();
+}
+async function start(list, done) {
+  const id = ++run;
+  document.querySelectorAll('.go').forEach(b => b.textContent = 'Готовлю бит');
+  try {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const up = ctx.resume(), bpm = BPM[S.beat][S.tempo], spb = 60 / bpm, tr = await render(S.beat, bpm);
+    await Promise.race([up, new Promise(r => setTimeout(r, 800))]);
+    if (id !== run) return;
+    closeSheet(); show(true); build(list, S.level === 2); setActor(list[0].mc);
+    const bus = ctx.createGain(), vol = ctx.createGain(), src = ctx.createBufferSource(), live = kit(ctx, bus);
+    bus.connect(ctx.destination); vol.gain.value = tr.gain; vol.connect(bus);
+    src.buffer = tr.buf; src.loop = true; src.loopStart = tr.L; src.loopEnd = 2 * tr.L; src.connect(vol);
+    const t0 = ctx.currentTime + .25 + 4 * spb, tEnd = t0 + list.length * 4 * spb;
+    for (let i = 0; i < 4; i++) live.stick(t0 - (4 - i) * spb, i ? 900 : 1300);
+    src.start(t0); src.stop(tEnd); live.kick(tEnd, .8); live.crash(tEnd);
+    const zero = () => ({ hit: 0, exact: 0, pts: 0 });
+    G = { src, bus, t0, spb, done, base: null, lat: 0, paused: false, hide: S.level === 2, stat: [zero(), zero()] };
+    if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => lock = l).catch(() => {});
+  } catch (e) {
+    console.error(e);
+    openSheet(`<div class="mid"><h2>Нет звука</h2><p>Не получилось включить бит. Закрой другие приложения со звуком и попробуй ещё раз.</p></div><div class="acts"><button class="go" data-do="home">В меню</button></div>`);
+  }
+}
+function now() {                                   // время звука, сглаженное, чтобы микрофон не дёргался
+  const q = performance.now() / 1000, d = ctx.currentTime - q;
+  if (G.base === null || Math.abs(d - G.base) > .12) G.base = d; else G.base += (d - G.base) * .12;
+  return q + G.base - G.lat;
+}
+function tick() {
+  requestAnimationFrame(tick);
+  if (G && !G.paused) {
+    const p = (now() - G.t0) / G.spb;
+    draw(Math.max(p, -4));
+    if (p >= rows.length * 4 + .1) finish();
+  } else if (!G && !calm && sheet.hidden && rows.length && !app.classList.contains('play')) {
+    draw((performance.now() - demo0) / 620 % (rows.length * 4));
+  }
+}
+function tap(ts) {
+  if (!G || G.paused || G.base === null) return;
+  const q = Math.abs(ts - performance.now()) < 1000 ? ts : performance.now();
+  const p = (q / 1000 + G.base - G.lat - G.t0) / G.spb, i = Math.floor(p / 4), r = rows[i];
+  if (p < 0 || !r || r.swap || r.done || p % 4 < 2.3) return;
+  r.done = true;
+  const d = (p % 4 - 3) * G.spb, a = Math.abs(d), st = G.stat[r.mc];
+  if (a <= .22) {
+    const exact = a <= .1;
+    st.hit++; st.exact += exact; st.pts += exact ? 100 : 50;
+    pop(exact ? 'Точно в бит' : 'Есть'); buzz(exact ? 'heavy' : 'medium');
+  } else { pop(d < 0 ? 'Рано' : 'Поздно'); rowsEl.children[i].lastElementChild.classList.add('no'); }
+}
+function finish() { const g = G; G = null; setTimeout(() => g.bus.disconnect(), 1600); g.done(g); }
+function stop() {
+  if (!G) return;
+  try { G.src.stop(); } catch {}
+  G.bus.disconnect(); if (ctx.state === 'suspended') ctx.resume(); G = null;
+}
+function pause() {
+  if (!G || G.paused) return;
+  G.paused = true; ctx.suspend();
+  openSheet(`<div class="mid"><h2>Пауза</h2><p>Бит подождёт.</p></div><div class="acts"><button class="go" data-do="resume">Продолжить</button><button class="plain" data-do="home">В меню</button></div>`);
+}
+function resume() { closeSheet(); if (!G) return; ctx.resume(); G.base = null; G.paused = false; }
+
+/* ---------- Экраны ---------- */
+function openSheet(html) { sheet.innerHTML = `<div class="in">${html}</div>`; sheet.hidden = false; sheet.scrollTop = 0; if (tg && tg.BackButton) tg.BackButton.show(); }
+function closeSheet() { sheet.hidden = true; sheet.innerHTML = ''; }
+function home() {
+  run++; stop(); B = null; closeSheet(); show(false); paint(); demo(); scrollTo(0, 0);
+  if (lock) { lock.release().catch(() => {}); lock = null; }
+}
+const guy = i => `<svg class="guy" aria-hidden="true"><use href="#mc${i}"/></svg>`;
+const langName = i => S.langs[i] === 'ru' ? 'Русский' : 'English';
+
+function solo() { start(soloBars(16), soloDone); }
+function soloDone(g) {
+  const st = g.stat[0], old = S.best[S.level] || 0, rec = st.pts > old;
+  if (rec) { S.best[S.level] = st.pts; save(); }
+  openSheet(`<div class="mid">${guy(0)}<h2>${st.hit ? `В бит: ${st.hit} из 16` : '16 строк позади'}</h2>
+    <p>${st.hit ? `Очки: ${st.pts}. ${rec ? 'Это новый рекорд.' : `Рекорд: ${old}.`}` : 'Бей по экрану на цветном паде, и игра посчитает, как точно ты попадаешь в бит.'}</p>
+    <ul class="words">${rows.map(r => `<li style="--c:var(--${r.c})">${esc(r.w)}</li>`).join('')}</ul></div>
+    <div class="acts"><button class="go" data-do="solo">Ещё раз</button><button class="plain" data-do="home">В меню</button></div>`);
+}
+
+function battle() { B = { r: 1, max: S.rounds, votes: [], hits: [] }; intro(); }
+function intro() {
+  const f = (B.r - 1) % 2;
+  openSheet(`<div class="mid"><h2>Раунд ${B.r}</h2><div class="duo">${[0, 1].map(i => `<div>${guy(i)}<span>${esc(S.names[i])}</span><small>${langName(i)}</small></div>`).join('')}</div>
+    <p>Первым читает ${esc(S.names[f])}. У каждого по 8 строк, бит общий, посередине такт на смену.</p></div>
+    <div class="acts"><button class="go" data-do="round">Погнали</button><button class="plain" data-do="home">В меню</button></div>`);
+}
+function round() {
+  const f = (B.r - 1) % 2, s = 1 - f;
+  start([...bars(8, () => S.langs[f], PAL[f], f), { swap: true, mc: s, c: PAL[s][0], w: S.names[s] + ', твой выход' }, ...bars(8, () => S.langs[s], PAL[s], s)], g => {
+    B.hits.push(g.stat.map(x => x.hit)); B.cur = [0, 0]; B.log = []; vote();
+  });
+}
+function vote() {
+  const h = B.hits[B.hits.length - 1];
+  openSheet(`<h2>Кто сильнее в раунде ${B.r}?</h2><p>Каждый слушатель жмёт на своего один раз.</p>
+    <div class="halves">${[0, 1].map(i => `<button data-do="v${i}" style="--c:var(--${PAL[i][0]})">${guy(i)}<b>${esc(S.names[i])}</b><strong id="v${i}">0</strong><span>в бит ${h[i]} из 8</span></button>`).join('')}</div>
+    <div class="acts"><button class="go" id="next" data-do="next" disabled>Дальше</button><button class="plain" data-do="undo">Отменить голос</button></div>`);
+}
+function addVote(i, d) {
+  B.cur[i] += d; if (d > 0) B.log.push(i);
+  $('#v' + i).textContent = B.cur[i]; $('#next').disabled = !(B.cur[0] + B.cur[1]); buzz('light');
+}
+function nextRound() { B.votes.push(B.cur); B.r++; if (B.r > B.max) final(); else intro(); }
+function final() {
+  const w = [0, 0]; B.votes.forEach(([a, b]) => { if (a > b) w[0]++; if (b > a) w[1]++; });
+  const win = w[0] === w[1] ? -1 : w[0] > w[1] ? 0 : 1;
+  openSheet(`<div class="mid">${win < 0 ? `<div class="duo"><div>${guy(0)}</div><div>${guy(1)}</div></div>` : guy(win)}
+    <h2>${win < 0 ? 'Ничья' : esc(S.names[win])}</h2><p>${win < 0 ? 'Раунды разделились поровну. Решит ещё один.' : 'Победа в батле, раунды ' + w[win] + ' : ' + w[1 - win]}</p>
+    <ol class="rounds">${B.votes.map(([a, b], i) => `<li><span>Раунд ${i + 1}</span><div><i style="flex:${a};background:var(--c0)"></i><i style="flex:${b};background:var(--c1)"></i></div><span>${a} : ${b}</span></li>`).join('')}</ol></div>
+    <div class="acts"><button class="go" data-do="${win < 0 ? 'extra' : 'battle'}">${win < 0 ? 'Решающий раунд' : 'Реванш'}</button><button class="plain" data-do="home">В меню</button></div>`);
+  if (win >= 0 && ctx) { const k = kit(ctx, ctx.destination), t = ctx.currentTime + .05; [60, 64, 67, 72].forEach((n, i) => k.bell(t + i * .11, n + 12, .9, .16)); k.crash(t + .44, .2); for (let i = 0; i < 14; i++) k.clap(t + .5 + i * .07 + Math.random() * .04, .12); }
+}
+const DO = { home, resume, solo, battle, round, next: nextRound, v0: () => addVote(0, 1), v1: () => addVote(1, 1),
+  undo: () => { const i = B.log.pop(); if (i !== undefined) addVote(i, -1); }, extra: () => { B.max++; intro(); } };
+
+/* ---------- Telegram: скрипт грузится, только если игра открыта внутри него ---------- */
+let tg = null;
+const buzz = k => { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(k); } catch {} };
+if (/tgWebApp/.test(location.hash) || window.TelegramWebviewProxy) {
+  const s = document.createElement('script');
+  s.src = 'https://telegram.org/js/telegram-web-app.js';
+  s.onload = () => {
+    tg = window.Telegram && window.Telegram.WebApp; if (!tg) return;
+    tg.ready(); tg.expand();
+    if (tg.isVersionAtLeast('6.1')) { tg.setBackgroundColor('#d8381f'); tg.BackButton.onClick(home); }
+    if (tg.isVersionAtLeast('6.9')) tg.setHeaderColor('#d8381f');
+    if (tg.isVersionAtLeast('7.7')) tg.disableVerticalSwipes();
+  };
+  document.head.append(s);
+}
+
+/* ---------- События ---------- */
+$('#panel').addEventListener('submit', e => { e.preventDefault(); if (document.activeElement) document.activeElement.blur(); S.mode === 'solo' ? solo() : battle(); });
+sheet.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b && !b.disabled) DO[b.dataset.do](); });
+$('#quit').addEventListener('click', home);
+$('#pause').addEventListener('click', pause);
+app.addEventListener('pointerdown', e => { if (G && !e.target.closest('button')) tap(e.timeStamp); });
+addEventListener('keydown', e => {
+  if (!G || e.repeat) return;
+  if (e.code === 'Space' && !G.paused) { e.preventDefault(); tap(e.timeStamp); }
+  if (e.code === 'Escape') G.paused ? resume() : pause();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+addEventListener('resize', measure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+/* ---------- Запуск ---------- */
+function boot(d) {
+  let old = {}; try { old = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  for (const src of [old, d && d.S || {}]) for (const k in S) if (k in src && typeof src[k] === typeof S[k]) S[k] = src[k];
+  makePanel(); home();
+  if (d && d.B) { B = d.B; B.r > B.max ? final() : intro(); }
+  requestAnimationFrame(tick);
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ S, B: B && { r: B.r, max: B.max, votes: B.votes, hits: B.hits } }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data || {});
+})();
+</script>
+</body>
+</html>
